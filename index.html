@@ -80,6 +80,12 @@ h2.sec{margin:28px 0 14px;font-size:1.4rem}
 .body{display:none}
 .badge{top:-4px;right:0}
 }
+#watch{display:flex;align-items:center;gap:10px;margin:18px auto 0;font:inherit;font-size:.9rem;font-weight:700;color:#fff;background:#0f1a3d;border:1px solid #5b86ff;border-radius:999px;padding:8px 18px 8px 8px;cursor:pointer;animation:glow 2s infinite}
+#watch span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#2f5bd7;font-size:.75rem}
+@keyframes glow{0%{box-shadow:0 0 0 0 #5b86ffaa}100%{box-shadow:0 0 0 14px #5b86ff00}}
+#vdlg{width:auto;padding:12px}
+#vid{display:block;width:min(360px,80vw,42vh);aspect-ratio:9/16;border-radius:12px;background:#070d24}
+@media(prefers-reduced-motion:reduce){#watch{animation:none!important}}
 </style>
 </head>
 <body>
@@ -89,12 +95,11 @@ h2.sec{margin:28px 0 14px;font-size:1.4rem}
 <h1>Pick a bot.<span>Start earning.</span></h1>
 <p>A hand-picked list of bots. Choose one, open it and start.</p>
 <input id="q" type="search" placeholder="Search bots" aria-label="Search bots">
+<button id="watch" type="button"><span>▶</span> New here? Watch how to open links · 15s</button>
 </div>
 <h2 class="sec">Bots</h2>
 <div id="g"></div>
 <p id="e" hidden>No bots found.</p>
-<h2 class="sec" id="video">How to open our links</h2>
-<video src="how-to.mp4" controls playsinline preload="metadata" style="display:block;margin:auto;width:100%;max-width:320px;aspect-ratio:9/16;border:1px solid #22346b;border-radius:18px;background:#070d24"></video>
 <h2 class="sec" id="how">How it works</h2>
 <div class="steps"><div><b>Pick a bot</b><br>Browse the list or search by name.</div><div><b>Open it</b><br>One tap takes you to the bot.</div><div><b>Find your favourite</b><br>Try the ones you like, at your own pace.</div></div>
 <h2 class="sec" id="faq">Questions</h2>
@@ -105,6 +110,7 @@ h2.sec{margin:28px 0 14px;font-size:1.4rem}
 </main>
 <footer>© 2026 justforwin. All rights reserved.</footer>
 <dialog id="dlg" aria-label="Bot details"></dialog>
+<dialog id="vdlg" aria-label="How to open links"><video id="vid" src="how-to.mp4" controls playsinline preload="metadata"></video><button type="button" id="vclose">Close</button></dialog>
 <script src="links.js"></script>
 <script>
 const g=document.getElementById("g"),q=document.getElementById("q"),e=document.getElementById("e");
@@ -138,6 +144,13 @@ function show(){
   }
 }
 q.oninput=show;show();
+</script>
+<script>
+const vd=document.getElementById("vdlg"),v=document.getElementById("vid");
+document.getElementById("watch").onclick=()=>{vd.showModal();v.currentTime=0;v.play().catch(()=>{})};
+document.getElementById("vclose").onclick=()=>vd.close();
+vd.onclick=ev=>{if(ev.target===vd)vd.close()};
+vd.onclose=()=>v.pause();
 </script>
 </body>
 </html>
