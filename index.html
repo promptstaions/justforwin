@@ -59,6 +59,14 @@ nav a{transition:color .25s,text-shadow .25s}nav a:hover{color:#fff;text-shadow:
 details[open] p{animation:up .4s both}
 @supports (animation-timeline:view()){.steps div,details,h2.sec{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.card{position:relative;cursor:pointer}
+.badge{position:absolute;top:36px;right:6px;z-index:1;background:#fff;color:#0f1a3d;border-radius:999px;padding:1px 8px;font-size:.65rem;font-weight:700}
+@media(min-width:601px){.badge{top:64px}}
+dialog{width:min(420px,92vw);padding:20px;background:#0f1a3d;color:var(--ink);border:1px solid #5b86ff;border-radius:18px}
+dialog[open]{animation:up .3s both}dialog::backdrop{background:#000a}
+dialog img{width:100%;border-radius:12px}dialog p{white-space:pre-line}
+dialog a,dialog button{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;margin-top:10px;border-radius:8px;padding:10px;cursor:pointer}
+dialog button{background:none;color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -81,10 +89,22 @@ details[open] p{animation:up .4s both}
 <details><summary>Can I try more than one?</summary><p>Of course. Explore as many as you like and keep the ones that suit you.</p></details>
 </main>
 <footer>© 2026 justforwin. All rights reserved.</footer>
+<dialog id="dlg" aria-label="Bot details"></dialog>
 <script src="links.js"></script>
 <script>
 const g=document.getElementById("g"),q=document.getElementById("q"),e=document.getElementById("e");
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+const dlg=document.getElementById("dlg");
+dlg.onclick=ev=>{if(ev.target===dlg)dlg.close()};
+function detail(l){
+  dlg.textContent="";
+  dlg.append(el("h2","",l.title));
+  if(l.image){const i=el("img");i.src=l.image;i.alt="";i.onerror=()=>i.remove();dlg.append(i)}
+  dlg.append(el("p","",l.details||l.text));
+  if(l.url){const a=el("a","btn","Open bot");a.href=l.url;a.target="_blank";a.rel="noopener noreferrer";dlg.append(a)}
+  const c=el("button","","Close");c.onclick=()=>dlg.close();dlg.append(c);
+  dlg.showModal();
+}
 function show(){
   const s=q.value.toLowerCase();
   const all=typeof LINKS!=="undefined"&&LINKS.length?LINKS:Array.from({length:12},(_,i)=>({title:"Bot "+(i+1),text:"Add a short description here.",url:"",image:"images/bot"+(i+1)+".jpg"}));
@@ -96,8 +116,10 @@ function show(){
     const d=el("div","head");d.append(el("span","av",l.title.charAt(0).toUpperCase()),el("span","",l.title));
     if(!l.url)a.removeAttribute("href");
     if(l.image){const i=el("img");i.src=l.image;i.alt="";i.loading="lazy";i.onerror=()=>i.remove();t.append(i)}
-    b.append(el("h2","",l.title),el("p","",l.text),el("span","btn",l.url?"Open bot":"Coming soon"));
-    a.append(d,t,b);g.append(a);
+    b.append(el("h2","",l.title),el("p","",l.text),el("span","btn",l.url?"Details":"Coming soon"));
+    a.append(d,t,b);
+    if(l.popular)a.append(el("span","badge","Popular"));
+    a.tabIndex=0;a.onclick=ev=>{ev.preventDefault();detail(l)};a.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();detail(l)}};g.append(a);
   }
 }
 q.oninput=show;show();
