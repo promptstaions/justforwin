@@ -38,7 +38,7 @@ details{margin-bottom:10px}summary{cursor:pointer;font-weight:600}
 #g{grid-template-columns:minmax(0,470px);justify-content:center;gap:24px}
 .head{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
 .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5b86ff,#fff);color:#070d24}
-.thumb{aspect-ratio:1/1}
+.thumb{aspect-ratio:1/1;background:#0f1a3d}
 .body h2{display:none}.body .btn{display:block;text-align:center}
 #g{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .card{display:flex;flex-direction:column;overflow-wrap:anywhere}
@@ -67,6 +67,19 @@ dialog[open]{animation:up .3s both}dialog::backdrop{background:#000a}
 dialog img{width:100%;border-radius:12px}dialog p{white-space:pre-line}
 dialog a,dialog button{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;margin-top:10px;border-radius:8px;padding:10px;cursor:pointer}
 dialog button{background:none;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:600px){
+nav{padding:14px 16px}nav a{margin-left:12px;font-size:.85rem}
+.hero{padding:20px 0 8px}h1{font-size:2rem}.hero p{font-size:.95rem;margin-bottom:16px}
+.hero input{padding:13px 18px;border-radius:14px}
+h2.sec{margin:28px 0 14px;font-size:1.4rem}
+#g{gap:18px 10px}
+.card{background:none;border:0;border-radius:12px;overflow:visible}
+.card:hover{box-shadow:none;transform:none}
+.thumb{order:1;border-radius:50%;border:2px solid #5b86ff}
+.head{order:2;justify-content:center;text-align:center;padding:7px 0 0;font-size:.8rem;line-height:1.25}
+.body{display:none}
+.badge{top:-4px;right:0}
+}
 </style>
 </head>
 <body>
