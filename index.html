@@ -86,6 +86,8 @@ h2.sec{margin:28px 0 14px;font-size:1.4rem}
 #vdlg{width:auto;padding:12px}
 #vid{display:block;width:min(360px,80vw,42vh);aspect-ratio:9/16;border-radius:12px;background:#070d24}
 @media(prefers-reduced-motion:reduce){#watch{animation:none!important}}
+#watch{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;padding:6px 16px 6px 6px;box-shadow:0 8px 24px #000a;animation:up .6s .8s both,glow 1.8s 1.6s 3}
+footer{padding-bottom:88px}
 </style>
 </head>
 <body>
@@ -95,7 +97,6 @@ h2.sec{margin:28px 0 14px;font-size:1.4rem}
 <h1>Pick a bot.<span>Start earning.</span></h1>
 <p>A hand-picked list of bots. Choose one, open it and start.</p>
 <input id="q" type="search" placeholder="Search bots" aria-label="Search bots">
-<button id="watch" type="button"><span>▶</span> New here? Watch how to open links · 15s</button>
 </div>
 <h2 class="sec">Bots</h2>
 <div id="g"></div>
@@ -110,6 +111,7 @@ h2.sec{margin:28px 0 14px;font-size:1.4rem}
 </main>
 <footer>© 2026 justforwin. All rights reserved.</footer>
 <dialog id="dlg" aria-label="Bot details"></dialog>
+<button id="watch" type="button" aria-label="Watch how to open links"><span>▶</span> How to open</button>
 <dialog id="vdlg" aria-label="How to open links"><video id="vid" src="how-to.mp4" controls playsinline preload="metadata"></video><button type="button" id="vclose">Close</button></dialog>
 <script src="links.js"></script>
 <script>
