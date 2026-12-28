@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>justforwin | Earning bots</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e16;--card:#161a26;--line:#2a3042;--ink:#eef0f6;--muted:#9aa1b5;--brand:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+nav,main,footer{max-width:960px;margin:auto;padding:20px}
+nav{font-weight:700;font-size:1.2rem}
+.hero{text-align:center;padding:56px 0 40px;animation:up .8s both}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.03em}
+.hero p{color:var(--muted);margin:0 auto 28px;max-width:34em}
+input{width:100%;max-width:460px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:14px 22px}
+#g{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s,border-color .25s;animation:up .5s both}
+.card:hover{transform:translateY(-4px);border-color:var(--brand)}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#0f1a3d,var(--brand))}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:16px}.body h2{margin:0;font-size:1.1rem}.body p{margin:6px 0 14px;color:var(--muted)}
+.btn{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;padding:8px 18px;font-weight:600}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding-top:48px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:#070d24 radial-gradient(900px 500px at 50% -100px,#1d3a8acc,transparent) no-repeat}
+:root{--bg:#070d24;--card:#0f1a3d;--line:#22346b;--brand:#2f5bd7;--muted:#a3b1d6}
+nav{display:flex;justify-content:space-between;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;margin-left:18px}
+h1 span{display:block;background:linear-gradient(90deg,#ffffff,#9db8ff,#5b86ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.hero input{max-width:620px;padding:18px 26px;border-radius:18px;box-shadow:0 12px 40px #2f5bd755}
+h2.sec{text-align:center;margin:56px 0 20px;font-size:1.7rem}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps div,details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+#g{grid-template-columns:minmax(0,470px);justify-content:center;gap:24px}
+.head{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5b86ff,#fff);color:#070d24}
+.thumb{aspect-ratio:1/1}
+.body h2{display:none}.body .btn{display:block;text-align:center}
+#g{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.body{flex:1;display:flex;flex-direction:column}.body .btn{margin-top:auto}
+@media(max-width:600px){main{padding:12px}#g{gap:6px}.head{gap:5px;padding:7px 6px;font-size:.75rem}.av{display:none}.body{padding:6px}.body p{display:none}.body .btn{padding:6px 2px;font-size:.7rem}}
+</style>
+</head>
+<body>
+<nav>justforwin<span><a href="#how">How it works</a><a href="#faq">FAQ</a></span></nav>
+<main>
+<div class="hero">
+<h1>Pick a bot.<span>Start earning.</span></h1>
+<p>A hand-picked list of bots. Choose one, open it and start.</p>
+<input id="q" type="search" placeholder="Search bots" aria-label="Search bots">
+</div>
+<h2 class="sec">Bots</h2>
+<div id="g"></div>
+<p id="e" hidden>No bots found.</p>
+<h2 class="sec" id="how">How it works</h2>
+<div class="steps"><div><b>Pick a bot</b><br>Browse the list or search by name.</div><div><b>Open it</b><br>One tap takes you to the bot.</div><div><b>Find your favourite</b><br>Try the ones you like, at your own pace.</div></div>
+<h2 class="sec" id="faq">Questions</h2>
+<details><summary>Why shortened links?</summary><p>Honestly, I need the money too. Some links here are shortened or referral links, so I may earn a little when you use them. If you would like to support me, clicking through them really helps. Thank you for being here.</p></details>
+<details><summary>Is the list free?</summary><p>Yes. Browsing and opening links here is free.</p></details>
+<details><summary>How do I start?</summary><p>Pick a bot that catches your eye and tap “Open bot”. Your first look is just one tap away.</p></details>
+<details><summary>Can I try more than one?</summary><p>Of course. Explore as many as you like and keep the ones that suit you.</p></details>
+</main>
+<footer>© 2026 justforwin. All rights reserved.</footer>
+<script src="links.js"></script>
+<script>
+const g=document.getElementById("g"),q=document.getElementById("q"),e=document.getElementById("e");
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+function show(){
+  const s=q.value.toLowerCase();
+  const all=typeof LINKS!=="undefined"&&LINKS.length?LINKS:Array.from({length:12},(_,i)=>({title:"Bot "+(i+1),text:"Add a short description here.",url:"",image:"images/bot"+(i+1)+".jpg"}));
+  const list=all.filter(l=>(l.title+" "+(l.text||"")).toLowerCase().includes(s));
+  g.textContent="";e.hidden=list.length>0;
+  for(const l of list){
+    const a=el("a","card"),t=el("div","thumb"),b=el("div","body");
+    if(l.url)a.href=l.url;a.target="_blank";a.rel="noopener noreferrer";
+    const d=el("div","head");d.append(el("span","av",l.title.charAt(0).toUpperCase()),el("span","",l.title));
+    if(!l.url)a.removeAttribute("href");
+    if(l.image){const i=el("img");i.src=l.image;i.alt="";i.loading="lazy";i.onerror=()=>i.remove();t.append(i)}
+    b.append(el("h2","",l.title),el("p","",l.text),el("span","btn",l.url?"Open bot":"Coming soon"));
+    a.append(d,t,b);g.append(a);
+  }
+}
+q.oninput=show;show();
+</script>
+</body>
+</html>
