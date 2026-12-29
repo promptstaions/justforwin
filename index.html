@@ -154,5 +154,25 @@ document.getElementById("vclose").onclick=()=>vd.close();
 vd.onclick=ev=>{if(ev.target===vd)vd.close()};
 vd.onclose=()=>v.pause();
 </script>
+<div id="inapp" role="dialog" aria-modal="true" aria-label="Open in your browser" hidden>
+<div class="arrow" aria-hidden="true">↗</div>
+<h2>Open in your browser</h2>
+<p>Links may not work inside this app.</p>
+<p>1. Tap <b>⋯</b> at the top right.<br>2. Choose <b>Open in browser</b>.</p>
+<button type="button">Continue anyway</button>
+</div>
+<style>
+#inapp{position:fixed;inset:0;z-index:100;background:#070d24f7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#inapp[hidden]{display:none}
+#inapp .arrow{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:18px;font-size:64px;line-height:1;color:#9db8ff;animation:nudge 1s infinite alternate}
+#inapp button{margin-top:28px;background:none;border:0;color:#a3b1d6;font:inherit;text-decoration:underline;cursor:pointer}
+@keyframes nudge{to{transform:translate(8px,-8px)}}
+</style>
+<script>
+if(/TikTok|musical_ly|BytedanceWebview|trill_|Instagram/i.test(navigator.userAgent)){
+  const w=document.getElementById("inapp");w.hidden=false;
+  w.querySelector("button").onclick=()=>w.hidden=true;
+}
+</script>
 </body>
 </html>
